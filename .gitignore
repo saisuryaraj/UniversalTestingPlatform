@@ -79,6 +79,10 @@ allure-report/
 ms-playwright/
 .cache/
 
+# Vercel / Cloudflare local
+.vercel/
+.wrangler/
+
 # Docker / local data
 .docker/
 docker-compose.override.yml
