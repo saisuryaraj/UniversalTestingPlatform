@@ -4,6 +4,16 @@ Automation practice lab (frontend) plus platform scaffold (backend/CLI) for UI d
 
 The Vite app is a clean-room replica of a public Selenium/Playwright practice hub: topic directory, hash-routed labs, and interactive fixtures. Open the frontend and use routes like `#login`, `#forms`, `#store`.
 
+## Public site
+
+The practice lab is free and open to everyone:
+
+**https://saisuryaraj.github.io/UniversalTestingPlatform/**
+
+No login is required. Source is public at https://github.com/saisuryaraj/UniversalTestingPlatform
+
+GitHub Pages hosts the static practice lab. The FastAPI backend, database, and CLI still run locally with the steps below.
+
 ## Stack (P0)
 
 | Layer | Technology |
@@ -72,4 +82,3 @@ pytest
 - **P0 (this scaffold):** repo structure, API, models, migrations, dashboard shell, CLI, Playwright adapter, pytest
 - **P1:** discovery, locators, manual tests, local execution, reporting
 - **P2–P5:** advanced discovery, generation, remote workers, analytics
-"# UniversalTestingPlatform" 

@@ -1,0 +1,1 @@
+"""External system adapters (browser, storage, providers)."""
