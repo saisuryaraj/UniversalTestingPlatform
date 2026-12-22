@@ -2,17 +2,19 @@
 
 Automation practice lab (frontend) plus platform scaffold (backend/CLI) for UI discovery, test management, execution, and reporting.
 
-The Vite app is a clean-room replica of a public Selenium/Playwright practice hub: topic directory, hash-routed labs, and interactive fixtures. Open the frontend and use routes like `#login`, `#forms`, `#store`.
+The Vite app is an automation practice hub: topic directory, hash-routed labs, and interactive fixtures. Open the frontend and use routes like `#login`, `#forms`, `#store`.
 
 ## Public site
 
-The practice lab is free and open to everyone:
+The practice lab is a static frontend and can be hosted for free on Cloudflare Pages or GitHub Pages. No login is required to use the labs.
 
-**https://saisuryaraj.github.io/UniversalTestingPlatform/**
+Cloudflare Pages build settings:
 
-No login is required. Source is public at https://github.com/saisuryaraj/UniversalTestingPlatform
+- Root directory: `frontend`
+- Build command: `npm run build`
+- Output directory: `dist`
 
-GitHub Pages hosts the static practice lab. The FastAPI backend, database, and CLI still run locally with the steps below.
+The FastAPI backend, database, and CLI still run locally with the steps below.
 
 ## Stack (P0)
 
