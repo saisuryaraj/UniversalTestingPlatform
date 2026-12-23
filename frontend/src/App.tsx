@@ -72,9 +72,14 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <button type="button" className="brand" onClick={refreshPage}>
-          <span className="brand-mark" aria-hidden="true" />
-          {t.brand}
+        <button type="button" className="brand" aria-label="Universal Testing Platform" onClick={refreshPage}>
+          <img
+            className="brand-logo"
+            src={publicUrl('/universal-testing-platform.png')}
+            alt="Universal Testing Platform"
+            width={310}
+            height={36}
+          />
         </button>
         <select
           id="language"
