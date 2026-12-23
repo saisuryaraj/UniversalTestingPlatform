@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES, TOPICS, exerciseCount, getTopic, type CategoryId } from './data/topics'
 import { TopicFixture } from './fixtures'
 import { LOCALES, MESSAGES, type Locale } from './i18n/messages'
@@ -17,6 +17,24 @@ function readHash(): string | null {
   return raw || null
 }
 
+function topicMatches(item: (typeof TOPICS)[number], query: string): boolean {
+  const q = query.trim().toLowerCase()
+  if (!q) return true
+  const category = CATEGORIES.find((entry) => entry.id === item.category)
+  const haystack = [
+    item.id,
+    item.title,
+    item.instructions,
+    item.category,
+    CATEGORY_LABEL[item.category],
+    category?.label ?? '',
+    ...item.exercises.flatMap((exercise) => [exercise.id, exercise.title, exercise.steps]),
+  ]
+    .join(' ')
+    .toLowerCase()
+  return haystack.includes(q)
+}
+
 export default function App() {
   const [topicId, setTopicId] = useState<string | null>(() => readHash())
   const [category, setCategory] = useState<CategoryId | 'all'>('all')
@@ -24,6 +42,8 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>('en')
   const [exerciseId, setExerciseId] = useState<string | null>(null)
   const [resetKey, setResetKey] = useState(0)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const headerSearchRef = useRef<HTMLDivElement>(null)
 
   const t = MESSAGES[locale]
   const localeMeta = LOCALES.find((l) => l.code === locale)!
@@ -52,13 +72,30 @@ export default function App() {
   }, [topic, exerciseId])
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
     return TOPICS.filter((item) => {
       if (category !== 'all' && item.category !== category) return false
-      if (!q) return true
-      return `${item.title} ${item.instructions}`.toLowerCase().includes(q)
+      return topicMatches(item, query)
     })
   }, [category, query])
+
+  const headerMatches = useMemo(() => {
+    if (!query.trim()) return []
+    return TOPICS.filter((item) => topicMatches(item, query)).slice(0, 8)
+  }, [query])
+
+  useEffect(() => {
+    const onPointerDown = (event: MouseEvent) => {
+      if (!headerSearchRef.current?.contains(event.target as Node)) setSearchOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    return () => document.removeEventListener('mousedown', onPointerDown)
+  }, [])
+
+  const openSearchResult = (id: string) => {
+    setQuery('')
+    setSearchOpen(false)
+    openTopic(id)
+  }
 
   const openTopic = (id: string | null) => {
     window.location.hash = id ?? ''
@@ -81,18 +118,60 @@ export default function App() {
             height={36}
           />
         </button>
-        <select
-          id="language"
-          aria-label={t.language}
-          value={locale}
-          onChange={(e) => setLocale(e.target.value as Locale)}
-        >
-          {LOCALES.map((l) => (
-            <option key={l.code} value={l.code}>
-              {l.label}
-            </option>
-          ))}
-        </select>
+        <div className="topbar-actions">
+          <div className="header-search" ref={headerSearchRef}>
+            <input
+              id="header-search"
+              type="search"
+              placeholder={t.findTopic}
+              aria-label={t.findTopic}
+              aria-expanded={searchOpen && query.trim().length > 0}
+              aria-controls="header-search-results"
+              autoComplete="off"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setSearchOpen(true)
+              }}
+              onFocus={() => setSearchOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  setSearchOpen(false)
+                  return
+                }
+                if (e.key === 'Enter' && headerMatches[0]) {
+                  e.preventDefault()
+                  openSearchResult(headerMatches[0].id)
+                }
+              }}
+            />
+            {searchOpen && query.trim() ? (
+              <ul id="header-search-results" role="listbox" aria-label={t.findTopic}>
+                {headerMatches.map((item) => (
+                  <li key={item.id} role="option">
+                    <button type="button" onClick={() => openSearchResult(item.id)}>
+                      <span>{item.title}</span>
+                      <span className={`chip cat-${item.category}`}>{CATEGORY_LABEL[item.category]}</span>
+                    </button>
+                  </li>
+                ))}
+                {headerMatches.length === 0 ? <li className="header-search-empty">{t.noMatches}</li> : null}
+              </ul>
+            ) : null}
+          </div>
+          <select
+            id="language"
+            aria-label={t.language}
+            value={locale}
+            onChange={(e) => setLocale(e.target.value as Locale)}
+          >
+            {LOCALES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </header>
 
       {topicId && !topic ? (

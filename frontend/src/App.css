@@ -89,6 +89,71 @@ a {
   width: auto;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.header-search {
+  position: relative;
+  width: min(18rem, 46vw);
+}
+
+.header-search input[type='search'] {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.header-search ul {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 30;
+  width: max(100%, 16rem);
+  max-height: 18rem;
+  overflow: auto;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.header-search li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.45rem 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.header-search li button:hover,
+.header-search li button:focus-visible {
+  background: var(--accent-soft);
+}
+
+.header-search-empty {
+  padding: 0.45rem 0.5rem;
+  color: var(--muted);
+}
+
 .topbar select {
   min-width: 8.5rem;
   border: 1px solid var(--line);
@@ -852,5 +917,22 @@ fieldset {
 
   .brand-logo {
     height: 1.85rem;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .header-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .topbar select {
+    min-width: 7.2rem;
   }
 }
